@@ -5,94 +5,132 @@
 
 using namespace std;
 
-vector<string> lerArquivo(string nomeDocumento){
-    ifstream documento(nomeDocumento);
-    if(!documento.is_open()){
-        cout << "Não foi possível abrir o documento. \n";
+string formatLine(string unformatedLine) {
+    string formatedLine;
+    bool isLastCharSpace = true;
+    
+    for (int c = 0; unformatedLine[c] != '\0' ; c++) {
+        if (unformatedLine[c] >= 'A' && unformatedLine[c] <= 'Z'  ){
+            formatedLine.push_back(unformatedLine[c] + ' ');
+            isLastCharSpace = false;
+        } else if (unformatedLine[c] >= 'a' && unformatedLine[c] <= 'z' ){
+            formatedLine.push_back(unformatedLine[c]);
+            isLastCharSpace = false;
+        } else if (unformatedLine[c] == ' ' && isLastCharSpace == false){
+            formatedLine.push_back(' ');
+            isLastCharSpace = true;
+        }
+    }
+
+    return formatedLine;
+}
+
+vector<string> readFileDocuments(string documentName){
+    ifstream document(documentName);
+
+    if(!document.is_open()){
         return {};
     }
-    vector<string> MAT;
-    string linha;
+
+    vector<string> documents;
+    string line;
     
-    while(getline(documento, linha)){
-        string linhaFormatada;
-        bool espaco = true;
-        for (int c = 0; linha[c] != '\0' ; c++)
-        {
-            if (linha[c] >= 'A' && linha[c] <= 'Z'  ){
-                linhaFormatada.push_back(linha[c] + ' ');
-                espaco = false;
-            } else if (linha[c] >= 'a' && linha[c] <= 'z' ){
-                linhaFormatada.push_back(linha[c]);
-                espaco = false;
-            } else if (linha[c] == ' ' && espaco == false){
-                linhaFormatada.push_back(' ');
-                espaco = true;
-            }
-
-        }
-            MAT.push_back(linhaFormatada);
-
+    while(getline(document, line)){
+        documents.push_back(formatLine(line));
     }
-    return MAT;
+
+    return documents;
 }
 
-void imprimirDocumento(vector<string> MAT){
-    for (int i = 0; i < (int)MAT.size(); i++){;
-        for (int j = 0; j <= (int)MAT[i].size(); j++){
-            char letra = MAT[i][j];
-            cout << letra;
+void printDocument(string document){
+    cout << document << endl;  
+}
+
+vector<string> getSingleDocumentVocabulary(string document) {
+
+    vector<string> vocabulary; 
+
+    string word;
+
+    for (int i = 0; i <= (int) document.size(); i++) {
+        char letter = document[i];
+        if (letter != ' ' && letter != '\0') {
+            word.push_back(letter);
+        } else if((int) word.size() > 0) {
+            bool isVocabularyExists = false;
+            for(int j = 0; j < (int)vocabulary.size(); j++) {
+                if (vocabulary[j] == word){
+                    isVocabularyExists = true;
+                }
             }
-            cout << '\n';
+            if(isVocabularyExists == false) {
+                vocabulary.push_back(word);
+            }
+            word = "";
         }
-        
     }
 
-vector<string> puxarVocabulario(vector<string> MAT){
+    return vocabulary;
+}
 
-    vector<string> vocabulario; 
+vector<string> getAllDocumentsVocabulary(vector<string> documents) {
+
+    vector<string> vocabulary; 
     
-    for (int i = 0; i < (int)MAT.size(); i++){
-        string palavra;
-        for (int j = 0; j <= (int)MAT[i].size(); j++){
-            char letra = MAT[i][j];
-            if (letra != ' ' && letra != '\0'){
-                palavra.push_back(letra);
-            } else if((int)palavra.size() > 0){
-                bool existeVocabulario = false;
-                for (int c = 0; c < (int)vocabulario.size(); c++){
-                    if (vocabulario[c] == palavra){
-                        existeVocabulario = true;
+    for (int i = 0; i < (int) documents.size(); i++){
+        string word;
+
+        for (int j = 0; j <= (int)documents[i].size(); j++) {
+            char letter = documents[i][j];
+            if (letter != ' ' && letter != '\0') {
+                word.push_back(letter);
+            } else if((int)word.size() > 0) {
+                bool isVocabularyExists = false;
+                for(int c = 0; c < (int)vocabulary.size(); c++) {
+                    if (vocabulary[c] == word){
+                        isVocabularyExists = true;
                     }
                 }
-                if (existeVocabulario == false){
-                    vocabulario.push_back(palavra);
+                if(isVocabularyExists == false) {
+                    vocabulary.push_back(word);
                 }
-                palavra = "";
+                word = "";
             }
         }
     }
-    return vocabulario;
+
+    return vocabulary;
 }
-void imprimirVocabulario(vector<string> vocabulario){
- for (int c = 0; c < (int)vocabulario.size(); c++){
-        if (c == (int)vocabulario.size() - 1 ){
-            cout << vocabulario[c] << ".";
+
+void printVocabulary(vector<string> vocabulary){
+    for (int c = 0; c < (int)vocabulary.size(); c++){
+        if (c == (int)vocabulary.size() - 1 ){
+            cout << vocabulary[c] << ".";
         } else{
-            cout << vocabulario[c] << ", ";
+            cout << vocabulary[c] << ", ";
         }
-        
     }
 }
 
 int main(){
-    string nomeDocumento = "documentos.txt";
-    vector<string> linhas = lerArquivo(nomeDocumento);
-    if ((int)linhas.size() == 0){
-        cout << "Documento vazio";
-    } else{
-    vector<string> vocabulario = puxarVocabulario(linhas);
-    imprimirDocumento(linhas);
-    imprimirVocabulario(vocabulario);
-    }
+    int opt;
+    bool continueExecution = true;
+
+    string documentName = "documentos.txt";
+
+    vector<string> documents = readFileDocuments(documentName);
+
+    if ((int)documents.size() == 0){
+        cout << 
+        "Documento de entrada vazio, para utilizar o programa corretamente o arquivo \"documentos.txt\" deve estar preenchido com texto, sendo cada linha do arquivo um documento (frase) lido pelo programa." 
+        << endl;
+        
+        return 0;
+    } 
+
+    vector<string> allDocumentsVocabulary = getAllDocumentsVocabulary(documents);
+    vector<string> document1Vocabulary = getSingleDocumentVocabulary(documents[0]);
+
+    printVocabulary(allDocumentsVocabulary);
+    printVocabulary(document1Vocabulary);
 }
