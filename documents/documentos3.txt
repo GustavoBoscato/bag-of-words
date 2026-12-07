@@ -1,0 +1,5 @@
+O gato gosta de dormir
+O cachorro gosta de correr
+O passaro gosta de voar
+O passaro gosta de gato
+O passaro gosta de dormir

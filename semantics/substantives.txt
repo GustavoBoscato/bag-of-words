@@ -1,0 +1,5 @@
+gato
+peixe
+cachorro
+carne
+passaro
