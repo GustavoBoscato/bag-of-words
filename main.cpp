@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <cstdlib>
+#include <cmath>
 
 using namespace std;
 
@@ -10,10 +11,11 @@ void printMenu() {
     cout << "1 - Ler vocabulário do arquivo \"documentos.txt\" (cada linha do arquivo um documento para o vocabulário)" << endl;
     cout << "2 - Ler vocabulário de todos arquivos (preenchê-los em /archives)" << endl;
     cout << "3 - Exibir vocabulário" << endl;
-    cout << "4 - Comparar documentos (preencher em /comparision)" << endl;
-    cout << "5 - Carregar semântica (preencher documentos em \"/semantica\")" << endl;
-    cout << "6 - Gerar frases" << endl;
-    cout << "7 - Menu de explicação" << endl;
+    cout << "4 - Exibir matriz de frequências" << endl;
+    cout << "5 - Comparar documentos (preencher em /comparision)" << endl;
+    cout << "6 - Carregar semântica (preencher documentos em \"/semantica\")" << endl;
+    cout << "7 - Gerar frases" << endl;
+    cout << "8 - Menu de explicação" << endl;
     cout << "Pressione qualquer outra tecla para sair" << endl;
 }
 
@@ -131,10 +133,46 @@ void printVocabulary(vector<string> vocabulary){
     }
 }
 
+bool isWordInDocument(string word, vector<string> document) {
+    for(int i = 0; i < document.size(); i++) {
+        if (document[i] == word) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void printMatrix(int documentNumber, int vocabularyNumber, vector<vector<bool>> frequenceMatrix, vector<string> allDocumentsVocabulary) {
+    cout << endl << "   ";
+    for(int i = 0; i < vocabularyNumber; i++) {
+        if(allDocumentsVocabulary[i].size() % 2 == 0) {
+            cout << " ";
+        }
+        cout << allDocumentsVocabulary[i] << " | ";
+    }
+    cout << endl;
+    for(int i = 0; i < documentNumber; i++) {
+        cout << " " << i + 1 << " ";
+        for(int j = 0; j < vocabularyNumber; j++) {
+            for(int k = 0; k < floor(allDocumentsVocabulary[j].size() / 2); k++) {
+                cout << " ";
+            }
+            cout << (frequenceMatrix[i][j] ? 'X' : ' ');
+            for(int k = 0; k < floor(allDocumentsVocabulary[j].size() / 2); k++) {
+                cout << " ";
+            }
+            cout << " | ";
+        }
+        cout << endl;
+    }
+}
+
 void readVocabularyAndPrint() {
     string documentName = "documentos.txt";
 
     vector<string> documents = readFileDocuments(documentName);
+    int documentNumber = documents.size();
 
     if ((int)documents.size() == 0){
         cout <<
@@ -145,10 +183,19 @@ void readVocabularyAndPrint() {
     }
 
     vector<string> allDocumentsVocabulary = getAllDocumentsVocabulary(documents);
-    vector<string> document1Vocabulary = getSingleDocumentVocabulary(documents[0]);
+    int vocabularyNumber = allDocumentsVocabulary.size();
 
-    printVocabulary(allDocumentsVocabulary);
-    printVocabulary(document1Vocabulary);
+    vector<vector<bool>> frequenceMatrix(documentNumber, vector<bool>(vocabularyNumber));
+
+    for(int i = 0; i < documentNumber; i++) {
+        vector<string> currentDocument = getSingleDocumentVocabulary(documents[i]);
+
+        for(int j = 0; j < vocabularyNumber; j++) {
+            frequenceMatrix[i][j] = isWordInDocument(allDocumentsVocabulary[j], currentDocument);
+        }
+    }
+
+    printMatrix(documentNumber, vocabularyNumber, frequenceMatrix, allDocumentsVocabulary);
 }
 
 int main(){
@@ -187,6 +234,10 @@ int main(){
                 continueExecution = false;
                 break;
             case '7':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            case '8':
                 cout << "Funcionalidade em desenvolvimento" << endl;
                 continueExecution = false;
                 break;
