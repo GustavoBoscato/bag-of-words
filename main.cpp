@@ -2,8 +2,27 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cstdlib>
 
 using namespace std;
+
+void printMenu() {
+    cout << "1 - Ler vocabulário do arquivo \"documentos.txt\" (cada linha do arquivo um documento para o vocabulário)" << endl;
+    cout << "2 - Ler vocabulário de todos arquivos (preenchê-los em /archives)" << endl;
+    cout << "3 - Exibir vocabulário" << endl;
+    cout << "4 - Comparar documentos (preencher em /comparision)" << endl;
+    cout << "5 - Carregar semântica (preencher documentos em \"/semantica\")" << endl;
+    cout << "6 - Gerar frases" << endl;
+    cout << "7 - Menu de explicação" << endl;
+    cout << "Pressione qualquer outra tecla para sair" << endl;
+}
+
+void waitInputToReturn() {
+    string input;
+    cout << endl << endl << "Pressione qualquer tecla para voltar ao menu" << endl;
+    cin >> input;
+    cin.clear();
+}
 
 string formatLine(string unformatedLine) {
     string formatedLine;
@@ -133,5 +152,48 @@ void readVocabularyAndPrint() {
 }
 
 int main(){
-    readVocabularyAndPrint();
+    char option;
+    bool continueExecution = true;
+
+    while(continueExecution) {
+        system("clear");
+        printMenu();
+        cin >> option;
+
+        switch (option) {
+            case '1':
+                system("clear");
+                readVocabularyAndPrint();
+                waitInputToReturn();
+                break;
+            case '2':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            case '3':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            case '4':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            case '5':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            case '6':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            case '7':
+                cout << "Funcionalidade em desenvolvimento" << endl;
+                continueExecution = false;
+                break;
+            default:
+                cout << endl << "Execução encerrada" << endl;
+                continueExecution = false;
+                return 0;
+        }
+    }
 }
