@@ -29,7 +29,7 @@ void waitInputToReturn() {
 string formatLine(string unformatedLine) {
     string formatedLine;
     bool isLastCharSpace = true;
-
+    
     for (int c = 0; unformatedLine[c] != '\0' ; c++) {
         if (unformatedLine[c] >= 'A' && unformatedLine[c] <= 'Z'  ){
             formatedLine.push_back(unformatedLine[c] + ' ');
@@ -55,7 +55,7 @@ vector<string> readFileDocuments(string documentName){
 
     vector<string> documents;
     string line;
-
+    
     while(getline(document, line)){
         documents.push_back(formatLine(line));
     }
@@ -64,12 +64,12 @@ vector<string> readFileDocuments(string documentName){
 }
 
 void printDocument(string document){
-    cout << document << endl;
+    cout << document << endl;  
 }
 
 vector<string> getSingleDocumentVocabulary(string document) {
 
-    vector<string> vocabulary;
+    vector<string> vocabulary; 
 
     string word;
 
@@ -96,8 +96,8 @@ vector<string> getSingleDocumentVocabulary(string document) {
 
 vector<string> getAllDocumentsVocabulary(vector<string> documents) {
 
-    vector<string> vocabulary;
-
+    vector<string> vocabulary; 
+    
     for (int i = 0; i < (int) documents.size(); i++){
         string word;
 
@@ -143,6 +143,8 @@ bool isWordInDocument(string word, vector<string> document) {
     return false;
 }
 
+
+
 void printMatrix(int documentNumber, int vocabularyNumber, vector<vector<bool>> frequenceMatrix, vector<string> allDocumentsVocabulary) {
     cout << endl << "   ";
     for(int i = 0; i < vocabularyNumber; i++) {
@@ -175,8 +177,8 @@ void readVocabularyAndPrint() {
     int documentNumber = documents.size();
 
     if ((int)documents.size() == 0){
-        cout <<
-        "Documento de entrada vazio, para utilizar o programa corretamente o arquivo \"documentos.txt\" deve estar preenchido com texto, sendo cada linha do arquivo um documento (frase) lido pelo programa."
+        cout << 
+        "Documento de entrada vazio, para utilizar o programa corretamente o arquivo \"documentos.txt\" deve estar preenchido com texto, sendo cada linha do arquivo um documento (frase) lido pelo programa." 
         << endl;
 
         return;
@@ -184,7 +186,7 @@ void readVocabularyAndPrint() {
 
     vector<string> allDocumentsVocabulary = getAllDocumentsVocabulary(documents);
     int vocabularyNumber = allDocumentsVocabulary.size();
-
+    
     vector<vector<bool>> frequenceMatrix(documentNumber, vector<bool>(vocabularyNumber));
 
     for(int i = 0; i < documentNumber; i++) {
@@ -201,6 +203,7 @@ void readVocabularyAndPrint() {
 int main(){
     char option;
     bool continueExecution = true;
+    vector<string> vocabulary;
 
     while(continueExecution) {
         system("clear");
@@ -215,31 +218,31 @@ int main(){
                 break;
             case '2':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             case '3':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             case '4':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             case '5':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             case '6':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             case '7':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             case '8':
                 cout << "Funcionalidade em desenvolvimento" << endl;
-                continueExecution = false;
+                waitInputToReturn();
                 break;
             default:
                 cout << endl << "Execução encerrada" << endl;
